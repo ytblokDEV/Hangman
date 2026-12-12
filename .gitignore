@@ -1,3 +1,6 @@
+## Own flags ##
+dict.txt
+
 ### IntelliJ IDEA ###
 out/
 !**/src/main/**/out/
