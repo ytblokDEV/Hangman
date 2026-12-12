@@ -38,5 +38,10 @@ public class Dictionary {
     public ArrayList<String> getWords() {
         return words;
     }
+
+    public String selectRandomWord(){
+       return words.get((int)(Math.random() * (words.size())));
+    }
+
 }
 
