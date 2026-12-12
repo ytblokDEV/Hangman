@@ -1,3 +1,5 @@
+import com.sun.jdi.event.StepEvent;
+
 import java.util.ArrayList;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -26,12 +28,17 @@ public class Dictionary {
     }
 
     public void loadWords() {
-        try (Scanner fileReader = new Scanner(file)) {
-            while (fileReader.hasNextLine()) {
-                words.add(fileReader.nextLine());
+        if (file.exists()) {
+            try (Scanner fileReader = new Scanner(file)) {
+                while (fileReader.hasNextLine()) {
+                    String line = fileReader.nextLine().toLowerCase().trim();
+                    if (!line.isEmpty()) {
+                        words.add(line);
+                    }
+                }
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
         }
     }
 
@@ -39,8 +46,8 @@ public class Dictionary {
         return words;
     }
 
-    public String selectRandomWord(){
-       return words.get((int)(Math.random() * (words.size())));
+    public String selectRandomWord() {
+        return words.get((int) (Math.random() * (words.size())));
     }
 
 }

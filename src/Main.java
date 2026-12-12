@@ -17,7 +17,7 @@ public class Main {
                     System.out.println(dictionary.selectRandomWord());
                     continue;
                 case "exit":
-                    break;
+                    return;
                 default:
                     System.out.println("This isn't a valid input try again");
                     continue;
