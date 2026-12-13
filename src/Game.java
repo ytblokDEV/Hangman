@@ -1,9 +1,10 @@
+import java.util.HashSet;
 import java.util.Scanner;
 
 public class Game {
     private String selectedWord;
-    private Scanner scanner;
-    private Gallow gallow;
+    private Scanner scanner = new Scanner(System.in);
+    private Gallow gallow = new Gallow();
 
     public void startGame(Dictionary dictionary) {
         System.out.println("game started");
@@ -14,7 +15,8 @@ public class Game {
     }
 
     private void gameCore(){
-        System.out.println();
+        System.out.println("write a letter to check it or word to take a guess");
+        gallow.guess(scanner.nextLine().toLowerCase());
     }
 
     private void printSpacesForSelectedWord() {
