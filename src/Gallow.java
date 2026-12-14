@@ -1,52 +1,59 @@
-import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Gallow {
-    private int wrongGuesses = 0;
-    private final int allowedGuesses = 7;
+    private int attemptsLeft = 7;
     private String selectedWord;
-    private ArrayList<Character> lettersInSelectedWord = new ArrayList<Character>();
-    private ArrayList<Character> lettersNotInSelectedWord = new ArrayList<Character>();
-    private char[] selectedWordLetters;
+    private boolean win = false;
+    char[] wordState;
+    public int getAttemptsLeft(){return attemptsLeft;}
 
     public void initializeGallow(String secretWord){
         selectedWord = secretWord;
-        selectedWordLetters = selectedWord.toCharArray();
-    }
-
-    public ArrayList<Character> getLettersInSelectedWord() {
-        return lettersInSelectedWord;
-    }
-
-    public ArrayList<Character> getLettersNotInSelectedWord() {
-        return lettersNotInSelectedWord;
+        wordState = new char[selectedWord.length()];
+        Arrays.fill(wordState,'_');
+        System.out.println(wordState);
     }
 
 
     public void guess(String guess) {
-        if (guess.length() > 1) {
-            stringGuessValidation(guess);
-        } else if (guess.length() == 1) {
-            charGuessValidation(guess.toCharArray()[0]);
-        } else {
-            System.out.println("This is not a valid guess");
+            if (guess.length() > 1) {
+                stringGuessValidation(guess);
+            } else if (guess.length() == 1) {
+                charGuessValidation(guess.toCharArray()[0]);
+            } else {
+                System.out.println("This is not a valid guess");
+            }
+            winCheck();
         }
-    }
+
+    public boolean isWin(){return win;}
 
     private void stringGuessValidation(String guess) {
         if (guess.equalsIgnoreCase(selectedWord)){
             System.out.println("You won!");
         } else {
             System.out.println("This word doesn't match the selected one");
-            wrongGuesses++;
+            attemptsLeft--;
         }
     }
 
     private void charGuessValidation(char guess) {
-        for(char c: selectedWordLetters) {
-            if (c == guess){
-                lettersInSelectedWord.add(c);
-                System.out.println(c);
+        boolean hit = false;
+        for (int i = 0; i < selectedWord.length(); i++) {
+            if (selectedWord.charAt(i) == guess) {
+                wordState[i] = guess;
+                hit = true;
             }
+        }
+        if (!hit) {
+            attemptsLeft--;
+            System.out.println("No match! Attempts left: " + attemptsLeft);
+        }
+    }
+
+    private void winCheck(){
+        if (!String.valueOf(wordState).contains("_")){
+            System.out.println("you won!");
         }
     }
 

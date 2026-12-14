@@ -14,9 +14,11 @@ public class Game {
         gameCore();
     }
 
-    private void gameCore(){
-        System.out.println("write a letter to check it or word to take a guess");
-        gallow.guess(scanner.nextLine().toLowerCase());
+    private void gameCore() {
+        while (gallow.getAttemptsLeft() > 0) {
+            System.out.println("write a letter to check it or word to take a guess");
+            gallow.guess(scanner.nextLine().toLowerCase());
+        }
     }
 
     private void printSpacesForSelectedWord() {
