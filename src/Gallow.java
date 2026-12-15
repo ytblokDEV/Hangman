@@ -11,6 +11,7 @@ public class Gallow {
     private List<Character> guessedLetters = new ArrayList<>();
 
     public void initializeGallow(String secretWord){
+        guessedLetters.clear();
         win = false;
         attemptsLeft = 7;
         selectedWord = secretWord;
@@ -40,8 +41,8 @@ public class Gallow {
             System.out.println("You won!");
             win = true;
         } else {
-            System.out.println("No match! Attempts left: " + attemptsLeft);
             attemptsLeft--;
+            System.out.println("No match! Attempts left: " + attemptsLeft);
         }
     }
 
