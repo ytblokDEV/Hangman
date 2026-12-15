@@ -5,14 +5,26 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Dictionary dictionary = new Dictionary();
         dictionary.loadWords();
-        int i = 0;
+        Game game = new Game();
         while (true) {
+            System.out.println("Type: \"add\" to add words to your dictionary or \"check\" to see your words or \"play\" to start or \"exit\"");
             String buffer = scanner.nextLine();
-            if (buffer.equalsIgnoreCase("exit")) {
-                break;
+            switch (buffer.toLowerCase()){
+                case "add":
+                    dictionary.pushWord(scanner.nextLine());
+                    continue;
+                case "check":
+                    System.out.println(dictionary.getWords());
+                    continue;
+                case "play":
+                    game.startGame(dictionary);
+                    continue;
+                case "exit":
+                    return;
+                default:
+                    System.out.println("This isn't a valid input try again");
+                    continue;
             }
-            dictionary.pushWord(buffer);
-            System.out.println(dictionary.getWords());
         }
     }
 }
