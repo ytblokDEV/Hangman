@@ -1,4 +1,3 @@
-import java.util.HashSet;
 import java.util.Scanner;
 
 public class Game {
@@ -10,7 +9,6 @@ public class Game {
         System.out.println("game started");
         selectedWord = dictionary.selectRandomWord();
         gallow.initializeGallow(selectedWord);
-        printSpacesForSelectedWord();
         gameCore();
     }
 
@@ -21,10 +19,5 @@ public class Game {
         }
     }
 
-    private void printSpacesForSelectedWord() {
-        for (int i = 0; i < selectedWord.length(); i++) {
-            System.out.print("_ ");
-        }
-    }
 }
 
